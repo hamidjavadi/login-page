@@ -1,9 +1,11 @@
-import js from '@eslint/js'
-import globals from 'globals'
-import reactHooks from 'eslint-plugin-react-hooks'
-import reactRefresh from 'eslint-plugin-react-refresh'
-import tseslint from 'typescript-eslint'
-import { globalIgnores } from 'eslint/config'
+import globals from 'globals';
+
+import reactHooks from 'eslint-plugin-react-hooks';
+import reactRefresh from 'eslint-plugin-react-refresh';
+import { globalIgnores } from 'eslint/config';
+import tseslint from 'typescript-eslint';
+
+import js from '@eslint/js';
 
 export default tseslint.config([
   globalIgnores(['dist']),
@@ -19,5 +21,11 @@ export default tseslint.config([
       ecmaVersion: 2020,
       globals: globals.browser,
     },
+    rules: {
+      'no-undef': 'error',
+      'no-unused-vars': 'error',
+      'no-use-before-define': 'error',
+      'no-console': 'error',
+    },
   },
-])
+]);
